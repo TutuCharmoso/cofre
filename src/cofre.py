@@ -25,14 +25,15 @@ class Cofre:
         if self.getVolume() < self.getVolumeMaximo():
             if self.estadoCofre:
                 if item.get_volume() <= self.getVolumeRestante():
-                    self.itens.append(item.get_descricao())
+                    item2 = item.get_descricao()
+                    self.itens.append(item2)
                     self.volumeAtual += item.get_volume()
                     return True
                 return False
             return False
         return False
 
-    def add(self, moeda: Moeda):
+    def addMoe(self, moeda: Moeda):
         if self.getVolume() < self.getVolumeMaximo():
             if self.estadoCofre:
                 if moeda.get_volume() <= self.getVolumeRestante():
@@ -44,13 +45,11 @@ class Cofre:
         return False
 
     def obterItens(self):
-        valor = ""
-        if self.estadoCofre == False:
-            if len(self.itens) > 0:
-                for i in range(len(self.moedas)):
-                    valor += self.itens[i].get_descricao()
-                    return valor
-            return "vazio"
+        if not self.estadoCofre:
+            if len(self.itens) == 0:
+                return "vazio"
+            resul = ", ".join(self.itens)
+            return resul
         return None
 
     def obterMoedas(self):
@@ -66,13 +65,13 @@ class Cofre:
             return -1
 
     def taInteiro(self):
-        if self.estadoCofre == True:
+        if self.estadoCofre:
             return True
         else:
             return False
 
     def quebrar(self):
-        if self.estadoCofre == True:
+        if self.estadoCofre:
             self.estadoCofre = False
             return True
         else:
